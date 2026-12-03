@@ -26,3 +26,8 @@ PROMPT2='%F{8} %~ %(?.%F{2}.%F{1})❯%f '
 PROMPT3='%F{8} $(shrink_path -f) %(?.%F{2}.%F{1})❯%f '
 PROMPT="$PROMPT3"
 RPROMPT=""
+
+# OSC 133;A marks each prompt, for [[ / ]] prompt jumps in nvim's :terminal
+mark_prompt() { printf '\e]133;A\e\\' }
+autoload -Uz add-zsh-hook
+add-zsh-hook precmd mark_prompt
